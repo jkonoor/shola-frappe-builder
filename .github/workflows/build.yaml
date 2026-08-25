@@ -35,7 +35,8 @@ jobs:
       - name: Load build env and compute cache bust
         id: setup
         run: |
-          cat ./ci/build.env >> "$GITHUB_ENV"
+          # only KEY=VALUE lines — $GITHUB_ENV rejects comment/blank lines
+          grep -E "^[A-Za-z_][A-Za-z0-9_]*=" ./ci/build.env >> "$GITHUB_ENV"
           set -a; source ./ci/build.env; set +a
           echo "APPS_JSON_BASE64=$(base64 -w 0 ./apps.json)" >> "$GITHUB_ENV"
 
