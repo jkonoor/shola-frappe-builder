@@ -1,0 +1,3 @@
+*.env
+!ci/build.env
+!compose/bench.env.example
